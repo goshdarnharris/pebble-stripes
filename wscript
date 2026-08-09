@@ -40,7 +40,7 @@ def build(ctx):
         ctx.env.CXX = 'arm-none-eabi-g++'
         ctx.env.CXXFLAGS = list(ctx.env.CFLAGS)
         ctx.env.CXXFLAGS.remove('-std=c99')        
-        ctx.env.CXXFLAGS.extend(['-std=c++26', '-fPIE', '-fno-unwind-tables', '-fno-exceptions', '-fno-rtti', '-I../../include'])
+        ctx.env.CXXFLAGS.extend(['-std=c++26', '-fPIE', '-fno-unwind-tables', '-fno-exceptions', '-fno-rtti', '-I../include', '-I../vendor/pebble-hh/include'])
         # ------------------------- 
 
         app_elf = '{}/pebble-app.elf'.format(ctx.env.BUILD_DIR)
